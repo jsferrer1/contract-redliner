@@ -1,0 +1,239 @@
+# Contract Review Playbook — Acme Corp
+# Version-controlled YAML so compliance/legal can update without code changes.
+# KEY CONVENTION: The dict key under clause_standards IS the category identifier.
+# Do NOT add a redundant 'category' field inside each entry.
+# hard_gate_categories drives gates.py — these clauses can NEVER be auto-approved.
+
+company_name: "Acme Corp"
+version: "2.1"
+last_updated: "2026-02-01"
+
+# These categories trigger the mandatory human-approval gate.
+# Any clause or missing clause in these categories is locked regardless of AI confidence.
+hard_gate_categories:
+  - liability_cap
+  - indemnification
+  - limitation_of_damages
+  - ip_ownership
+
+clause_standards:
+
+  confidentiality:
+    standard_position: >
+      Mutual confidentiality obligations binding on both parties. Obligations survive
+      termination for three (3) years. Standard exceptions: information already in the
+      public domain, independently developed by the receiving party, received lawfully
+      from a third party without restriction, or legally compelled disclosure (with
+      prior written notice to disclosing party where legally permissible).
+      Each party must use at least the same degree of care to protect the other's
+      confidential information as it uses for its own, but no less than reasonable care.
+    acceptable_variations:
+      - "Survival period of 2–5 years post-termination"
+      - "One-way confidentiality where Acme is the solely disclosing party"
+      - "List of approved affiliates who may receive confidential information"
+    red_flags:
+      - "No confidentiality obligation on the receiving party"
+      - "Survival period shorter than 2 years"
+      - "Vendor may share confidential information with unnamed third parties"
+      - "No carve-out for legally compelled disclosure"
+      - "Confidentiality obligations waived upon termination"
+    requires_human_approval: false
+
+  liability_cap:
+    standard_position: >
+      Each party's aggregate liability under this agreement is capped at the total fees
+      paid or payable by Acme in the twelve (12) months immediately preceding the event
+      giving rise to the claim. Carve-outs from the cap (uncapped): death or personal
+      injury caused by negligence, fraud or fraudulent misrepresentation, gross negligence
+      or willful misconduct, and indemnification obligations for third-party IP claims.
+      Neither party may benefit from the cap for its own fraud.
+    acceptable_variations:
+      - "Cap at 6–24 months of fees paid"
+      - "A separate, higher cap for data breach incidents (up to 24 months)"
+      - "Mutual cap (Acme's liability also capped symmetrically)"
+    red_flags:
+      - "Cap applies to gross negligence or willful misconduct"
+      - "Cap less than 6 months of fees paid"
+      - "Uncapped liability exposure for Acme"
+      - "No carve-out for fraud or personal injury"
+      - "Vendor excludes IP indemnification from carve-outs"
+    requires_human_approval: true
+
+  indemnification:
+    standard_position: >
+      Mutual indemnification. Vendor must indemnify, defend, and hold harmless Acme and
+      its officers, directors, employees, and agents against all third-party claims,
+      damages, losses, and expenses (including reasonable attorneys' fees) arising from:
+      (a) vendor's breach of this agreement, (b) vendor's gross negligence or willful
+      misconduct, (c) any claim that the vendor's products or services infringe a third
+      party's intellectual property rights. Acme's indemnification obligations are limited
+      to Acme's own material breach or gross negligence. Indemnification process: prompt
+      written notice, sole control of defense (by indemnifying party), and reasonable
+      cooperation by indemnified party.
+    acceptable_variations:
+      - "Vendor-only indemnification for IP infringement and data breach"
+      - "IP infringement indemnification with a right to provide non-infringing substitute"
+      - "Reasonable attorneys' fees cap on IP indemnification defense costs"
+    red_flags:
+      - "No vendor indemnification for IP infringement"
+      - "Acme required to indemnify vendor for vendor's own negligence"
+      - "Uncapped indemnification obligations on Acme"
+      - "No right to control defense of indemnified claim"
+      - "Indemnification does not survive termination"
+      - "Indemnification excluded for SaaS or cloud-hosted components"
+    requires_human_approval: true
+
+  limitation_of_damages:
+    standard_position: >
+      Neither party is liable to the other for indirect, consequential, incidental,
+      special, punitive, or exemplary damages arising out of or related to this agreement,
+      even if advised of the possibility of such damages. Standard carve-outs from
+      exclusion (both parties remain liable for): breach of confidentiality, IP
+      indemnification obligations, gross negligence or willful misconduct, fraud,
+      and damages resulting from a data breach or unauthorized disclosure of personal data.
+    acceptable_variations:
+      - "Additional carve-out for intentional destruction of data"
+      - "Carve-out for compliance with data protection regulations (GDPR, CCPA)"
+    red_flags:
+      - "No exclusion of consequential damages (mutual exposure to punitive damages)"
+      - "Carve-outs for confidentiality or IP removed"
+      - "Consequential damages exclusion waived entirely for vendor's benefit"
+      - "Punitive damages available against Acme but not vendor"
+    requires_human_approval: true
+
+  ip_ownership:
+    standard_position: >
+      All intellectual property, including inventions, developments, improvements, and
+      derivative works, created by vendor specifically and exclusively for Acme under a
+      Statement of Work shall be assigned to and owned by Acme upon creation. Vendor
+      retains ownership of its pre-existing IP, general tools, and platform technology.
+      Vendor grants Acme a perpetual, non-exclusive, royalty-free license to use
+      vendor's background IP solely to the extent necessary to use the deliverables.
+      Acme retains ownership of all Acme-provided data and materials.
+    acceptable_variations:
+      - "Joint ownership of co-developed IP with cross-license"
+      - "Vendor retains IP in generic tools; Acme owns bespoke configurations"
+      - "License back to vendor for anonymized aggregate usage data"
+    red_flags:
+      - "Vendor claims ownership of work product created specifically for Acme"
+      - "No license grant to background IP needed to use deliverables"
+      - "Vendor can use Acme's confidential data to train models or improve products"
+      - "Vendor retains IP in customizations Acme paid for"
+      - "Ambiguous assignment language ('may assign' instead of 'hereby assigns')"
+    requires_human_approval: true
+
+  data_handling:
+    standard_position: >
+      Vendor must: (a) process Acme's data only on documented instructions from Acme,
+      (b) implement reasonable technical and organizational security measures appropriate
+      to the risk, (c) notify Acme of any data breach within 48 hours of discovery,
+      (d) delete or return all Acme data within 30 days of contract termination,
+      (e) not sell, share, or use Acme data for any purpose beyond providing the
+      contracted services, (f) comply with applicable data protection regulations
+      (GDPR, CCPA, or successors). Sub-processors require prior written consent.
+    acceptable_variations:
+      - "72-hour breach notification window (EU GDPR compliant)"
+      - "30–60 day data deletion window post-termination"
+      - "Pre-approved list of sub-processors with right to object to additions"
+    red_flags:
+      - "Vendor can use Acme data to train ML models"
+      - "Breach notification window exceeds 72 hours"
+      - "No obligation to delete data post-termination"
+      - "Vendor can share data with affiliates without Acme consent"
+      - "No security standard specified"
+      - "GDPR/CCPA compliance obligations absent"
+    requires_human_approval: false
+
+  termination:
+    standard_position: >
+      Either party may terminate for convenience with thirty (30) days written notice.
+      Either party may terminate for cause (material breach) if the breach is not cured
+      within thirty (30) days of written notice of breach. Upon termination, vendor must
+      provide reasonable transition assistance at Acme's request for up to ninety (90)
+      days at the standard rates in effect at termination. Acme is entitled to a
+      pro-rata refund of prepaid fees for services not yet rendered. Termination does
+      not affect accrued rights or liabilities.
+    acceptable_variations:
+      - "60-day notice period for termination for convenience"
+      - "Vendor may require payment for transition assistance at agreed rates"
+      - "No refund for customizations already delivered"
+    red_flags:
+      - "No termination for convenience right for Acme"
+      - "Notice period exceeds 90 days for convenience termination"
+      - "Cure period shorter than 15 days for breach"
+      - "No transition assistance obligation"
+      - "Vendor can terminate without notice for unpaid invoices under 30 days late"
+    requires_human_approval: false
+
+  governing_law:
+    standard_position: >
+      This agreement shall be governed by and construed in accordance with the laws of
+      the State of Delaware, without regard to conflict of law principles. Any dispute
+      arising out of or relating to this agreement shall be subject to the exclusive
+      jurisdiction of the state and federal courts located in Wilmington, Delaware.
+      Both parties consent to personal jurisdiction in such courts.
+    acceptable_variations:
+      - "California governing law (acceptable for California-based vendors)"
+      - "New York governing law (acceptable for financial services vendors)"
+      - "Arbitration clause with AAA rules (acceptable if mutual and cost-shared)"
+    red_flags:
+      - "Governing law of a foreign jurisdiction (non-US)"
+      - "Vendor's home-state courts as exclusive jurisdiction without negotiation"
+      - "Class action waiver that also waives Acme's individual claims"
+      - "Arbitration clause that forbids injunctive relief"
+    requires_human_approval: false
+
+  payment_terms:
+    standard_position: >
+      Payment due net thirty (30) days from receipt of a valid invoice. Acme may
+      withhold payment on genuinely disputed invoices in good faith with written
+      notice to vendor. Late payment interest not to exceed 1.5% per month on
+      undisputed amounts. Vendor may suspend services only after sixty (60) days
+      of non-payment with fifteen (15) days prior written notice.
+    acceptable_variations:
+      - "Net 45-day payment terms"
+      - "Annual pre-payment with a 5–10% discount"
+      - "Late fees up to 2% per month on undisputed amounts"
+    red_flags:
+      - "Vendor may suspend services with less than 15 days notice"
+      - "No right to dispute invoices"
+      - "Payment terms shorter than net 15 days"
+      - "Automatic renewal with price increase greater than CPI without notice"
+    requires_human_approval: false
+
+  representations_warranties:
+    standard_position: >
+      Vendor represents and warrants that: (a) it has full authority to enter into
+      and perform this agreement, (b) the services and deliverables will materially
+      conform to the specifications for ninety (90) days after delivery,
+      (c) the services will be performed by qualified personnel in a professional
+      and workmanlike manner, (d) vendor's IP does not, to vendor's knowledge,
+      infringe any third-party intellectual property rights, (e) vendor complies
+      with all applicable laws, including export control and anti-bribery laws.
+    acceptable_variations:
+      - "60-day conformance warranty period for SaaS services"
+      - "Warranty limited to re-performance of defective services (not cash refund)"
+    red_flags:
+      - "No warranty of fitness for purpose"
+      - "Warranty disclaimed entirely ('as-is' delivery)"
+      - "No representation regarding IP non-infringement"
+      - "Vendor disclaims compliance with applicable laws"
+    requires_human_approval: false
+
+  force_majeure:
+    standard_position: >
+      Neither party is liable for failure or delay caused by circumstances beyond
+      its reasonable control (force majeure), including acts of God, war, terrorism,
+      government action, pandemics, or internet infrastructure failures. The affected
+      party must promptly notify the other and use reasonable efforts to mitigate.
+      If force majeure continues for more than sixty (60) days, either party may
+      terminate without penalty with fifteen (15) days notice.
+    acceptable_variations:
+      - "Force majeure window up to 90 days before termination right arises"
+      - "Cyber attacks included as force majeure (acceptable if vendor maintains security standards)"
+    red_flags:
+      - "Vendor's financial distress treated as force majeure"
+      - "No mitigation obligation on affected party"
+      - "Force majeure excuses payment obligations"
+      - "No termination right if force majeure is prolonged"
+    requires_human_approval: false
